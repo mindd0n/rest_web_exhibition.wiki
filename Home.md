@@ -3,12 +3,12 @@
 ## 1. 버튼 PNG의 불투명(opaque) 영역만 감싸는 타이트한 bbox 측정<br>
 Python 등으로 알파값 > 0인 영역의 min_x, min_y, width, height를 구함<br>
 예시:<br>
-`  const buttonBBoxes = {<br>
-    sun:    { min_x: 0,    min_y: 268,  width: 895,  height: 589 },<br>
-    path:   { min_x: 0,    min_y: 419,  width: 1827, height: 1381 },<br>
-    sign:   { min_x: 1580, min_y: 619,  width: 420,  height: 818 },<br>
-    bridge: { min_x: 0,    min_y: 857,  width: 964,  height: 443 },<br>
-  };`
+``  const buttonBBoxes = {<br>`
+    `sun:    { min_x: 0,    min_y: 268,  width: 895,  height: 589 },`
+    `path:   { min_x: 0,    min_y: 419,  width: 1827, height: 1381 },`
+    `sign:   { min_x: 1580, min_y: 619,  width: 420,  height: 818 },`
+    `bridge: { min_x: 0,    min_y: 857,  width: 964,  height: 443 },`
+  `};``
 
 
 ## 2. planeGeometry/position 계산은 bbox 기준
