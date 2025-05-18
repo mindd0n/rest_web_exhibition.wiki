@@ -1,8 +1,8 @@
 # 3D 버튼 클릭 영역/우선순위/타이트 bbox 적용법 (Three.js, React)
 
-## 1. 버튼 PNG의 불투명(opaque) 영역만 감싸는 타이트한 bbox 측정
-Python 등으로 알파값 > 0인 영역의 min_x, min_y, width, height를 구함
-예시:
+## 1. 버튼 PNG의 불투명(opaque) 영역만 감싸는 타이트한 bbox 측정<br>
+Python 등으로 알파값 > 0인 영역의 min_x, min_y, width, height를 구함<br>
+예시:<br>
 `  const buttonBBoxes = {
     sun:    { min_x: 0,    min_y: 268,  width: 895,  height: 589 },
     path:   { min_x: 0,    min_y: 419,  width: 1827, height: 1381 },
@@ -12,7 +12,7 @@ Python 등으로 알파값 > 0인 영역의 min_x, min_y, width, height를 구�
 
 
 ## 2. planeGeometry/position 계산은 bbox 기준
-2D bbox를 3D 좌표계로 변환하는 함수 사용
+2D bbox를 3D 좌표계로 변환하는 함수 사용<br>
 `  function bboxCenterTo3D({min_x, min_y, width, height}) {
     const center_x = min_x + width / 2;
     const center_y = min_y + height / 2;
@@ -27,7 +27,7 @@ Python 등으로 알파값 > 0인 영역의 min_x, min_y, width, height를 구�
   }`
 
 ## 3. 텍스처 repeat/offset은 loadTexture에서 바로 적용
-onBeforeCompile 대신, 텍스처 로드 시 repeat/offset을 바로 세팅
+onBeforeCompile 대신, 텍스처 로드 시 repeat/offset을 바로 세팅<br>
 `  const loadTexture = (path, uvTransform) => {
     return textureLoader.load(path, texture => {
       texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
@@ -48,7 +48,7 @@ onBeforeCompile 대신, 텍스처 로드 시 repeat/offset을 바로 세팅
   }`
 
 ## 4. 버튼 z값(레이어 순서)로 클릭 우선순위 조정
-겹치는 영역이 있을 때 클릭 우선순위가 필요한 경우 z값을 조정
+겹치는 영역이 있을 때 클릭 우선순위가 필요한 경우 z값을 조정<br>
 `  <mesh position={[...bboxCenterTo3D(buttonBBoxes.sun), 0.4]} ... />
   <mesh position={[...bboxCenterTo3D(buttonBBoxes.sign), 0.3]} ... />
   <mesh position={[...bboxCenterTo3D(buttonBBoxes.bridge), 0.25]} ... />
